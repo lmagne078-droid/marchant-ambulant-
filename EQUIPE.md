@@ -1,10 +1,11 @@
 # Equipe
--'regles/' : MAGNE EUGENIE LAURE
 
--'test/' : GABRIEL ANDY
+- 'regles/' : MAGNE EUGENIE LAURE
 
--'ecran/' : GABRIEL ANDY
+- 'tests/' : GABRIEL ANDY
 
--journal /' : MAGNE EUGENIE LAURE et GABRIEL ANDY (chacun crée son propre journal avson matricule (mon journal  : journal /26P993.md')
+- 'ecran/' : GABRIEL ANDY
+
+- 'journal /' : MAGNE EUGENIE LAURE et GABRIEL ANDY (chacun crée son propre journal avec son matricule (mon journal:journal/26P993.md')
 
 
