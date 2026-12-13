@@ -45,4 +45,6 @@ private:
     int mMarcheActuelle;
     std::vector<Marche> mMarches;
     std::vector<Denree> mInventaire;
+    int mCapaciteMax = 50;
 };
+
