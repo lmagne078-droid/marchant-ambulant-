@@ -54,12 +54,20 @@ void EtatPartie::avancerTemps(double deltaSecondes) {
     int nouveauJour = 1 + static_cast<int>(std::floor(progression * mDureeTotaleJours));
     mJourActuel = std::clamp(nouveauJour, 1, mDureeTotaleJours);
 }
-
 bool EtatPartie::voyagerVersMarche(int indexMarche) {
     if (indexMarche < 0 || indexMarche >= static_cast<int>(mMarches.size())) {
         return false;
     }
+    if (indexMarche == mMarcheActuelle) {
+        return true;
+    }
     mMarcheActuelle = indexMarche;
+    if (mDureeTotaleJours > 0 && mDureeReelleSecondes > 0.0) {
+        double dureeUnJourSecondes = mDureeReelleSecondes / static_cast<double>(mDureeTotaleJours);
+        avancerTemps(dureeUnJourSecondes);
+    } else if (mDureeTotaleJours > 0) {
+        mJourActuel = std::min(mDureeTotaleJours, mJourActuel + 1);
+    }
     return true;
 }
 
@@ -140,3 +148,4 @@ double EtatPartie::calculerValeurCourbePrix(int indexMarche, int indexDenree, do
     }
     return denree.prixBase * modulation;
 }
+
