@@ -91,7 +91,8 @@ bool EtatPartie::acheterDenree(int indexDenree, int quantite) {
     }
     mCapital -= coutTotal;
     offre.quantite -= quantite;
-
+double hausse = 1.0 + 0.05 * static_cast<double>(quantite);
+    offre.prixBase *= hausse;
     auto it = std::find_if(mInventaire.begin(), mInventaire.end(), [&](const Denree& d) {
         return d.nom == offre.nom && d.type == offre.type;
     });
