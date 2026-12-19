@@ -43,3 +43,11 @@ with workspace("marchant-ambulant-"):
         includedirs(["../regles/include"])
         links(["regles"])
         dependson(["regles"])
+        with project("ecran"):
+        consoleapp()
+        language("C++")
+        location("ecran")
+        files(["src/**.cpp"])
+        includedirs(["../regles/include"])
+        links(["regles"])
+        dependson(["regles"])
