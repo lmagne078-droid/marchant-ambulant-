@@ -53,5 +53,6 @@ private:
     std::vector<Marche> mMarches;
     std::vector<Denree> mInventaire;
     int mCapaciteMax = 50;
+    double mObjectifCapital = 250.0;
 };
 
