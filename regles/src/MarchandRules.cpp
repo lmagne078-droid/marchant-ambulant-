@@ -150,3 +150,23 @@ double EtatPartie::calculerValeurCourbePrix(int indexMarche, int indexDenree, do
     return denree.prixBase * modulation;
 }
 
+double EtatPartie::score() const {
+    double valeurStock = 0.0;
+    for (const Denree& d : mInventaire) {
+        valeurStock += d.prixBase * static_cast<double>(d.quantite);
+    }
+    return mCapital + valeurStock;
+}
+
+StatutPartie EtatPartie::statutPartie() const {
+    if (mCapital <= 0.0) {
+        return StatutPartie::Defaite;
+    }
+    if (mJourActuel > mDureeTotaleJours) {
+        return (score() >= mObjectifCapital) ? StatutPartie::Victoire : StatutPartie::Defaite;
+    }
+    if (score() >= mObjectifCapital) {
+        return StatutPartie::Victoire;
+    }
+    return StatutPartie::EnCours;
+}
