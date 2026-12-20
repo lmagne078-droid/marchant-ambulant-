@@ -20,6 +20,11 @@ struct Marche {
     std::string nom;
     std::vector<Denree> etal;
 };
+enum class StatutPartie {
+    EnCours,
+    Victoire,
+    Defaite
+};
 
 class EtatPartie {
 public:
@@ -35,6 +40,8 @@ public:
     bool acheterDenree(int indexDenree, int quantite);
     bool vendreDenree(int indexDenree, int quantite);
     double calculerValeurCourbePrix(int indexMarche, int indexDenree, double t) const;
+    StatutPartie statutPartie() const;
+    double score() const;
 
 private:
     double mCapital;
