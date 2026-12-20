@@ -1,5 +1,5 @@
 #include <iostream>
-#include "MarchandRules.cpp"
+#include "MarchandRules.hpp"
 
 int main() {
     std::cout << "Hello from tests!" << std::endl;
