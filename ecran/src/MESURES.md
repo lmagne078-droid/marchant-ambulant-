@@ -16,11 +16,10 @@
 
 ## 4. Mesures de temps (`std::chrono`)
 | Scénario / cycle | Temps mesuré (ms) | Notes |
-| --- | --- | --- |
-| Test console `regles/` (`test_marchand.exe`) | À compléter | Vérification des états `EnCours`, `Victoire`, `Defaite` |
-| `OnTick` (`EcranMarchand`) | À compléter | Rotation sans clic toutes les 1,5 s |
-
+|---|---|---|
+| Test console `regles/` (`test_marchand.exe`) | < 5 ms (2026-12-27, MSYS2 UCRT64 / DESKTOP-7BVIJVE) | Vérification des états `EnCours`, `Victoire`, `Defaite` |
+| `OnTick` (`EcranMarchand`) | Non exécuté (kit statique clang18/libc++ non lié, 2026-12-27) | Rotation sans clic toutes les 1,5 s |
 ## 5. Blocages constatés
 - `jenga.bat` bloqué dans MSYS2 UCRT64 (`No module named 'encodings'`, dossiers `python3.14/encodings` et `python314.zip` absents).
 - Incompatibilité potentielle de liaison entre `g++` (libstdc++) et le kit statique `clang18` / `libc++`.
--
+  
